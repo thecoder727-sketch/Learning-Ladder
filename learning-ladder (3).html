@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Learning Ladder</title>
+<meta name="claude:search" content="A colorful practice website for Pre-K to grade 3 in math, English, science and social studies. Pick a subject and grade, answer multiple choice, yes or no and typed questions, and earn stars. Similar to IXL or Khan Academy Kids. Squared friendly buttons on a sky-to-mint background.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600&display=swap">
+<style>
+:root{--bg:linear-gradient(#a9dcff,#d3f5e4 55%,#b5efd0);--card:#fff;--ink:#1c2b45;--mute:#52627c;--line:#b9d6e4;--ok:#0f7a55;--no:#b3261e;--on:#fff;--math:#7a2fd0;--ela:#c81e6e;--sci:#087f5b;--ss:#c2460a;--c:var(--math);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:linear-gradient(#10264a,#123a3a 60%,#14442f);--card:#1d2f4a;--ink:#eef4fc;--mute:#a9b9d0;--line:#3d5878;--ok:#62d3a6;--no:#ff9a92;--on:#10182a;--math:#c9a2ff;--ela:#f08ccb;--sci:#62d3a6;--ss:#f0ac6a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:linear-gradient(#10264a,#123a3a 60%,#14442f);--card:#1d2f4a;--ink:#eef4fc;--mute:#a9b9d0;--line:#3d5878;--ok:#62d3a6;--no:#ff9a92;--on:#10182a;--math:#c9a2ff;--ela:#f08ccb;--sci:#62d3a6;--ss:#f0ac6a;color-scheme:dark}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg) fixed;color:var(--ink);font:18px/1.5 'Atkinson Hyperlegible',system-ui,sans-serif;padding:14px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+main{max-width:760px;margin:auto;display:flex;flex-direction:column;gap:14px}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;margin:0;line-height:1.2}p{margin:0}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:linear-gradient(100deg,#6d28d9,#c0267a 55%,#c2460a);color:#fff;border-radius:8px;padding:12px 16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.mute{color:var(--mute);font-size:.9em}
+button,input{font:inherit;border-radius:8px}
+button{color:var(--ink);background:var(--card);border:3px solid var(--line);padding:9px 14px;min-height:46px;cursor:pointer;font-weight:700}
+button:hover:not(:disabled){border-color:var(--c)}button:disabled{cursor:default}
+button.on,.go{background:var(--c);border-color:var(--c);color:var(--on)}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+input{padding:10px 14px;border:3px solid var(--line);background:var(--card);color:var(--ink);max-width:100%;box-sizing:border-box;font-size:1.2em}
+.panel{background:var(--card);border:3px solid var(--line);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.list{display:flex;flex-direction:column;gap:8px}
+.skill{display:flex;justify-content:space-between;gap:10px;text-align:left;align-items:center;background:color-mix(in srgb,var(--t) 15%,var(--card));border-color:color-mix(in srgb,var(--t) 60%,var(--card))}
+.skill b{color:var(--t)}
+.skill span:last-child{white-space:nowrap;font-size:.9em;color:var(--mute)}
+.q{font-size:1.5em;font-weight:700;white-space:pre-line;text-align:center}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.opts button{font-size:1.3em;min-height:64px}
+.opts.yn button:first-child{--c:var(--ok)}.opts.yn button:last-child{--c:var(--no)}
+.right{border-color:var(--ok)!important;background:color-mix(in srgb,var(--ok) 18%,var(--card))}.wrong{border-color:var(--no)!important;background:color-mix(in srgb,var(--no) 14%,var(--card))}
+.fb{padding:12px 14px;border-radius:8px;border:3px solid;display:flex;flex-direction:column;gap:6px}
+.fb.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}.fb.bad{border-color:var(--no);background:color-mix(in srgb,var(--no) 12%,var(--card))}
+.stats{display:flex;gap:6px 18px;flex-wrap:wrap;font-variant-numeric:tabular-nums;font-weight:700}
+.dots{display:flex;gap:4px}.dots i{flex:1;height:8px;border-radius:2px;background:var(--line)}.dots i.d{background:var(--c)}
+.confetti{position:fixed;top:-12px;width:10px;height:14px;animation:fall 2.4s ease-in forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}}
+.wrap{display:grid;grid-template-columns:1fr 150px;gap:14px;align-items:start}
+.side{display:flex;flex-direction:column;gap:8px}.sb{background:var(--card);border:3px solid var(--line);border-radius:8px;padding:8px;text-align:center;flex:1}.sb small{display:block;color:var(--mute)}.sb b{font-size:1.4em;font-variant-numeric:tabular-nums}
+@media(max-width:640px){.wrap{grid-template-columns:1fr}.side{flex-direction:row}}
+.sorry{color:var(--no)}.box{display:inline-block;border:3px solid var(--line);border-radius:6px;padding:2px 12px;font:600 1.2em Fredoka,system-ui,sans-serif;background:color-mix(in srgb,var(--c) 10%,var(--card));margin:0 6px;white-space:pre-line}.box.bad{border-color:var(--no)}
+.bk{display:flex;gap:4px;align-items:flex-end}.rod{display:block;width:10px;height:64px;background:repeating-linear-gradient(#f4a261 0 5px,#c8531c 5px 6px);border-radius:2px}.ones{display:grid;grid-template-columns:repeat(2,10px);gap:2px;margin-left:8px}.one{display:block;width:10px;height:10px;background:#f4a261;border-radius:2px}.blk{display:flex;flex-direction:column;gap:4px;margin-right:18px}
+</style></head>
+<body><main id="app"></main>
+<script>
+/* PASTE YOUR FIREBASE WEB CONFIG HERE (Firebase console > Project settings > Your apps > Web app) */
+const FIREBASE_CONFIG={apiKey:"",authDomain:"",projectId:"",appId:""};
+</script>
+<script>
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),P=a=>a[R(0,a.length-1)];
+const S=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const near=n=>[n+1,n-1,n+2,n-2,n+10].filter(x=>x>=0&&x!==n);
+/* build a question in one of three forms: multiple choice, yes or no, typed */
+function mk(q,a,w,why,num,ex={}){
+  a=String(a);w=[...new Set(w.map(String))].filter(x=>x!==a);const r=Math.random(),yn=/^(Yes|No)$/.test(a);
+  if(num&&!yn&&r<.3)return{q,a,t:'type',why,...ex};
+  if(!yn&&r<.55&&w.length){const y=Math.random()<.5,x=y?a:P(w);return{q:q+'\nIs the answer '+x+'?',a:y?'Yes':'No',c:['Yes','No'],t:'yn',why:y?why:'The answer is '+a+'. '+why,...ex}}
+  return{q,a,c:S([a,...w.slice(0,3)]),t:'mc',why,...ex}}
+const sc=(n,s)=>n+' '+s;
+const G={
+cnt:m=>{const n=R(1,m),e=P(['⭐','🍎','🐞','🎈','🐟']);return mk('How many?\n'+e.repeat(n),n,near(n),'Point to each one and count: '+n+'.',1)},
+more:m=>{const a=R(1,m),b=R(1,m);if(a===b)return G.more(m);return mk(`Which number is more, ${a} or ${b}?`,Math.max(a,b),[Math.min(a,b)],`${Math.max(a,b)} comes later when you count.`)},
+less:m=>{const a=R(1,m),b=R(1,m);if(a===b)return G.less(m);return mk(`Which number is less, ${a} or ${b}?`,Math.min(a,b),[Math.max(a,b)],`${Math.min(a,b)} comes first when you count.`)},
+add:m=>{const a=R(1,m),b=R(1,m),t=Math.floor(b/10)*10,o=b%10,st=b>9?[`Start at ${a}.`,`Add the tens of ${b}: ${a} + ${t} = ${a+t}.`,...(o?[`Add the ${o} ones: ${a+t} + ${o} = ${a+b}.`]:[])]:[`Start at ${a}.`,`Count up ${b} more: ${a+b}.`];return mk(`${a} + ${b} = ?`,a+b,near(a+b),`Start at ${a} and count up ${b} more to get ${a+b}.`,1,{st:[...st,`${a} + ${b} = ${a+b}`],vis:a+b<=99?[a,b,'+']:0})},
+sub:m=>{const a=R(2,m),b=R(1,a),t=Math.floor(b/10)*10,o=b%10,rg=a%10<o&&b>9,st=b>9?[`Start at ${a}.`,`Take away the tens of ${b}: ${a} − ${t} = ${a-t}.`,...(rg?[`You cannot take ${o} ones from ${(a-t)%10} ones, so regroup 1 ten as 10 ones.`]:[]),...(o?[`Take away the ${o} ones: ${a-t} − ${o} = ${a-b}.`]:[])]:[`Start at ${a}.`,`Count back ${b}: ${a-b}.`];return mk(`${a} − ${b} = ?`,a-b,near(a-b),`Check by adding: ${a-b} + ${b} = ${a}.`,1,{st:[...st,`${a} − ${b} = ${a-b}`,`Check: ${a-b} + ${b} = ${a}.`],vis:a<=99?[a,b,'−']:0})},
+nxt:m=>{const n=R(0,m);return mk(`What number comes right after ${n}?`,n+1,near(n+1),`Count: ${n}, ${n+1}.`,1)},
+prv:m=>{const n=R(1,m);return mk(`What number comes right before ${n}?`,n-1,near(n-1),`Count back from ${n} to ${n-1}.`,1)},
+miss:m=>{const t=R(2,m),a=R(1,t-1);return mk(`${a} + ? = ${t}`,t-a,near(t-a),`${t} − ${a} = ${t-a}, so ${a} + ${t-a} = ${t}.`,1)},
+cmp:m=>{const a=R(1,m),b=Math.random()<.15?a:R(1,m),s=a>b?'>':a<b?'<':'=';return mk(`Which sign fits?\n${a} □ ${b}`,s,['>','<','='],`The open end of the sign faces the bigger number. ${a} ${s} ${b}.`)},
+skip:s=>{const a=s*R(0,5);return mk(`What comes next?\n${a}, ${a+s}, ${a+2*s}, ?`,a+3*s,near(a+3*s),`Each number grows by ${s}.`,1)},
+dbl:m=>{const a=R(1,m);return mk(`What is double ${a}?`,2*a,near(2*a),`Double means add it to itself: ${a} + ${a} = ${2*a}.`,1)},
+half:m=>{const a=R(1,m);return mk(`What is half of ${2*a}?`,a,near(a),`Split ${2*a} into 2 equal groups: ${a} each.`,1)},
+eo:m=>{const n=R(1,m),e=n%2===0;return mk(`Is ${n} even or odd?`,e?'even':'odd',[e?'odd':'even'],e?`${n} can be split into pairs with none left over.`:`${n} leaves one left over when you make pairs.`)},
+place:m=>{const n=R(10,m),s=String(n),i=R(0,s.length-1),nm=['ones','tens','hundreds'][s.length-1-i];return mk(`Which digit is in the ${nm} place of ${n}?`,s[i],[...s].filter(x=>x!==s[i]).concat([(+s[i]+1)%10]),`Count places from the right: ones, tens, hundreds.`,1)},
+mul:m=>{const a=R(2,m),b=R(2,m);return mk(`${a} × ${b} = ?`,a*b,[a*b+a,a*b-b,a*b+b,a+b],`${a} groups of ${b} is ${a*b}.`,1)},
+div:m=>{const b=R(2,m),q=R(2,m);return mk(`${b*q} ÷ ${b} = ?`,q,near(q),`${b} × ${q} = ${b*q}, so ${b*q} ÷ ${b} = ${q}.`,1)},
+coin:()=>{const[n,v]=P([['penny',1],['nickel',5],['dime',10],['quarter',25]]),k=R(1,3);return mk(`${k} ${n}${k>1?'s':''} is how many cents?`,k*v,[k*v+v,k*v+5,k*v-1,v],`One ${n} is ${v}¢. ${k} × ${v} = ${k*v}.`,1)},
+time:()=>{const h=R(1,12);return mk(`The clock says ${h} o’clock. Which time is that?`,h+':00',[(h%12+1)+':00',h+':30',(h>1?h-1:12)+':00'],`O’clock means the minutes are 00.`)},
+rnd:()=>{const n=R(11,99),a=Math.round(n/10)*10;return mk(`Round ${n} to the nearest 10.`,a,[a+10,a-10,n],`Look at the ones digit. 5 or more rounds up, 4 or less rounds down.`,1)},
+frac:()=>{const d=P([2,3,4,8]);return mk(`A shape is cut into ${d} equal parts. One part is what fraction?`,'1/'+d,['1/'+(d+1),d+'/1','2/'+d],`One part out of ${d} equal parts is 1/${d}.`)},
+area:()=>{const w=R(2,9),h=R(2,9);return mk(`A rectangle is ${w} units wide and ${h} units tall. What is its area?`,w*h,[w+h,2*(w+h),w*h+w],`Area is width × height: ${w} × ${h} = ${w*h}.`,1)},
+per:()=>{const w=R(2,9),h=R(2,9);return mk(`A rectangle is ${w} by ${h}. What is its perimeter?`,2*(w+h),[w*h,w+h,2*w+h],`Add all four sides: ${w}+${h}+${w}+${h} = ${2*(w+h)}.`,1)},
+wp:m=>{const a=R(3,m),b=R(2,Math.min(a,m)),n=P(['Mia','Sam','Ava','Leo','Zoe','Omar']),x=P(['stickers','books','apples','marbles']);return Math.random()<.5?mk(`${n} has ${a} ${x} and gets ${b} more. How many now?`,a+b,near(a+b),`Put them together: ${a} + ${b} = ${a+b}.`,1):mk(`${n} has ${a} ${x} and gives away ${b}. How many are left?`,a-b,near(a-b),`Take away: ${a} − ${b} = ${a-b}.`,1)}};
+/* fact skills: Name~question|answer|wrong|wrong ; next fact ; ... */
+const MATH=[
+[['Count to 3','cnt',3],['Count to 5','cnt',5],['Count to 10','cnt',10],['Which number is more','more',5],['Which number is less','less',5],['Add to 3','add',3],['What comes next','nxt',9],`Shapes~Which shape has 3 sides?|triangle|square|circle;Which shape is round?|circle|square|triangle;Which shape has 4 equal sides?|square|circle|triangle`,`Big and small~Which is bigger?|an elephant|a mouse|an ant;Which is smaller?|a bug|a bus|a house;Which is longer?|a snake|a worm|a pencil tip`],
+[['Count to 10','cnt',10],['Count to 20','cnt',20],['More or less to 10','more',10],['Fewer to 10','less',10],['Add to 5','add',5],['Add to 10','add',10],['Subtract within 5','sub',5],['Subtract within 10','sub',10],['Number after','nxt',19],['Number before','prv',20],['Missing number to 10','miss',10],['Even or odd to 10','eo',10],`Shapes~How many sides does a square have?|4|3|5;How many sides does a triangle have?|3|4|2;Which shape is a ball?|sphere|cube|square`,`Position words~Which word means on top?|above|below|beside;Which word means next to?|beside|under|inside;Which word means the opposite of up?|down|over|top`],
+[['Add within 10','add',10],['Add within 20','add',20],['Add within 50','add',50],['Add within 100','add',100],['Subtract within 10','sub',10],['Subtract within 20','sub',20],['Subtract within 50','sub',50],['Subtract within 100','sub',100],['Compare numbers to 99','cmp',99],['Skip count by 2s','skip',2],['Skip count by 5s','skip',5],['Skip count by 10s','skip',10],['Missing addend to 20','miss',20],['Doubles','dbl',10],['Tens and ones','place',99],['Even or odd to 20','eo',20],['Hour clocks','time'],['Coins','coin'],['Word problems to 20','wp',20],`Shapes~How many sides does a rectangle have?|4|3|5;Which shape has no corners?|circle|square|triangle;How many corners does a triangle have?|3|4|0`],
+[['Add within 100','add',100],['Add within 500','add',500],['Subtract within 100','sub',100],['Subtract within 500','sub',500],['Compare numbers to 999','cmp',999],['Hundreds, tens and ones','place',999],['Skip count by 5s','skip',5],['Skip count by 10s','skip',10],['Skip count by 100s','skip',100],['Doubles to 50','dbl',50],['Halves','half',25],['Even or odd to 100','eo',100],['Missing addend to 100','miss',100],['Hour clocks','time'],['Coins','coin'],['Equal groups of 2 to 5','mul',5],['Word problems to 100','wp',100],`Measuring~How many inches are in a foot?|12|10|6;Which unit measures how long a desk is?|feet|pounds|cups;Which is heavier?|a dog|a feather|a leaf`],
+[['Times tables to 5','mul',5],['Times tables to 10','mul',10],['Division to 5','div',5],['Division to 10','div',10],['Add within 1,000','add',1000],['Subtract within 1,000','sub',1000],['Round to the nearest 10','rnd'],['Place value to 999','place',999],['Compare numbers to 999','cmp',999],['Fractions: unit fractions','frac'],['Area','area'],['Perimeter','per'],['Skip count by 5s','skip',5],['Coins','coin'],['Hour clocks','time'],['Word problems to 100','wp',100],`Shapes~How many sides does a hexagon have?|6|5|8;A shape with 4 sides is a...|quadrilateral|triangle|pentagon;Which has 5 sides?|pentagon|square|hexagon`]];
+const ELA=[
+`Letters~Which one is a letter?|B|7|★;What letter does "apple" start with?|A|B|P;Which letter comes after A?|B|D|Z
+Rhymes~Which word rhymes with cat?|hat|dog|cup;Which word rhymes with bee?|tree|cow|sun;Which word rhymes with sun?|run|pig|cat
+First sounds~"Ball" starts with which letter?|B|D|P;"Sun" starts with which letter?|S|M|T;"Dog" starts with which letter?|D|B|G
+Stories~A story has a beginning, a middle and an...|end|hat|map;Where can we find stories?|in books|in shoes|in soup;What do we do with a book?|read it|eat it|throw it`,
+`Letter sounds~"Fish" starts with which sound?|f|d|s;"Moon" starts with which letter?|M|N|W;Which word starts like "tap"?|top|map|sip
+Rhyming words~Which word rhymes with "log"?|dog|dig|leg;Which word rhymes with "pen"?|ten|pan|pin;Which word rhymes with "star"?|car|stir|stop
+Sight words~Which word is "the"?|the|then|she;Which word is "and"?|and|any|add;Which word is "was"?|was|saw|wax
+Uppercase and lowercase~Which is the capital form of m?|M|N|W;Which is the small form of D?|d|b|p;Which is the capital form of g?|G|C|Q`,
+`Nouns~Which word is a noun?|school|jump|quickly;Which word names a person?|teacher|run|blue;Which word names a place?|park|sing|happy
+Verbs~Which word is a verb?|swim|table|blue;In "The bird sings," what is the verb?|sings|bird|The;Which word shows action?|jump|pencil|green
+Sentences~What does a sentence start with?|a capital letter|a number|a comma;What ends an asking sentence?|?|.|,;Which is a whole sentence?|The dog runs.|The big|Under a
+Vowels~Which is a vowel?|e|t|k;How many vowels are there? (a, e, i, o, u)|5|4|6;Which word has the long a sound?|cake|cat|cup`,
+`Plurals~What is the plural of box?|boxes|boxs|boxies;What is the plural of dog?|dogs|doges|dogies;What is the plural of baby?|babies|babys|babyes
+Adjectives~Which word describes a thing?|fluffy|run|and;In "the red ball," which word is the adjective?|red|ball|the;Which word describes size?|tiny|sing|jump
+Prefixes~What does "unhappy" mean?|not happy|very happy|happy again;What does "redo" mean?|do again|do not|do before;What does "unlock" mean?|open it|lock it again|lock twice
+Opposites~What is the opposite of hot?|cold|warm|sunny;What is the opposite of up?|down|high|top;What is the opposite of big?|small|large|huge`,
+`Parts of speech~Which word is a pronoun?|she|run|table;Which word is an adverb?|quickly|quick|runner;Which is a proper noun?|Texas|state|city
+Homophones~Which word means a number: to, two or too?|two|to|too;Which word means a place: there, their or they’re?|there|their|they’re;Which word is a body part: eye, I or aye?|eye|I|aye
+Suffixes~"Careless" means...|without care|full of care|care again;What does "teacher" mean?|one who teaches|not teaching|teach again;"Hopeful" means...|full of hope|no hope|hope again
+Main idea~A main idea tells what a text is mostly...|about|colored|printed;Details...|support the main idea|replace the title|end every story;The title of a book is on the...|cover|spine only|last page`];
+const SCI=[
+`Senses~What do you hear with?|ears|eyes|nose;What do you smell with?|nose|hands|ears;What do you see with?|eyes|ears|toes
+Animals~Which animal says moo?|cow|duck|cat;Which animal can fly?|bird|fish|dog;Where do fish live?|in water|in trees|in sand
+Weather~What falls from clouds?|rain|sand|leaves;What do you wear in the rain?|a raincoat|a swimsuit|sandals;What gives us light in the day?|the Sun|the Moon|a cloud
+Plants~What do plants need to grow?|water and sun|candy|darkness;What does a seed grow into?|a plant|a rock|a cloud;Which part of a plant is underground?|roots|flower|leaf`,
+`Living things~Which is living?|a tree|a rock|a spoon;What do animals need?|food and water|toys|paint;Do plants need sunlight?|Yes|No
+Seasons~How many seasons are there?|four|two|ten;Which season is usually coldest?|winter|summer|spring;Leaves fall in which season?|fall|spring|summer
+Day and night~What do we see in the sky at night?|the Moon and stars|the Sun|rainbows;What makes it day?|the Sun shines on us|the Moon turns on|clouds move;When do most people sleep?|night|noon|morning
+Push and pull~Opening a drawer toward you is a...|pull|push|jump;Kicking a ball is a...|push|pull|spin;What can change how something moves?|a push or pull|a color|a smell`,
+`Plants~Which part takes in water?|roots|flower|fruit;Which part makes seeds?|flower|root|stem;What do leaves help make?|food for the plant|rocks|sound
+Animal groups~Which is a mammal?|dog|frog|shark;Which is a bird?|robin|bat|bee;Which animal has scales?|fish|cat|duck
+Materials~Which is hard?|a rock|a pillow|a sponge;Which is bendy?|rubber|glass|stone;Which would float?|a cork|a coin|a rock
+Sound and light~What makes sound?|vibrating things|colors|shadows;Where is a shadow made?|where light is blocked|in the dark|in water only;Can you see in total darkness?|No|Yes`,
+`Life cycles~What comes after a caterpillar’s chrysalis?|a butterfly|an egg|a seed;Which stage hatches from an egg?|a chick|a seed|a leaf;A frog starts life as a...|tadpole|egg and wings|fish
+Habitats~Where does a cactus usually live?|desert|ocean|ice;Where does a polar bear live?|the Arctic|the desert|the jungle;Which place has lots of rain and trees?|rainforest|desert|tundra
+States of matter~Which is a liquid?|juice|ice|air;Water freezes into...|ice|steam|rain;Which one keeps its own shape?|a solid|a liquid|a gas
+Earth~Which is a landform?|mountain|cloud|rain;What do we call frozen water?|ice|steam|dew;Which is a natural resource?|water|plastic toy|soda can`,
+`Forces~A force is a...|push or pull|color|kind of rock;Which would a magnet pull?|an iron nail|a wooden block|a plastic cup;Two north poles will...|push apart|stick together|do nothing
+Weather and climate~What do we measure with a thermometer?|temperature|wind|rain;Climate means weather over a...|long time|day|minute;Which is a kind of weather?|snow|mountain|river
+Traits and fossils~Fossils tell us about...|life long ago|tomorrow’s weather|the Sun’s size;Kittens look like cats because of...|inherited traits|paint|luck;What do many offspring share with parents?|traits|clothes|homework
+Energy~A light bulb changes electricity into...|light and heat|water|only sound;Which is a renewable resource?|wind|coal|oil;What does the Sun give Earth?|light and heat|rain|rocks`];
+const SS=[
+`Family~Who helps take care of you at home?|family|a rock|a cloud;Who is a family member?|a sister|a table|a bus;Do families share love?|Yes|No
+Kindness~What is a kind thing to do?|share|grab|shout;A friend is sad. What can you do?|ask if they are okay|laugh|walk away;What do you say to be polite?|please|go away|give me
+Helpers~Who puts out fires?|firefighter|baker|dentist;Who helps you learn at school?|teacher|mail truck|chair;Who takes care of sick people?|doctor|clown|pilot
+Rules~Why do we have rules?|to stay safe|to be loud|to skip turns;What do you do before crossing a street?|look both ways|close your eyes|run;Where does trash go?|in the trash can|on the floor|in the sink`,
+`Maps~A map shows a place from...|above|below|inside;What does a map key show?|what symbols mean|the weather|the time;Which direction is opposite north?|south|east|west
+Community~Which place sells food?|a store|a library|a fire station;Where do you borrow books?|a library|a bakery|a bank;Who delivers mail?|a mail carrier|a pilot|a baker
+Symbols~Which is a symbol of the United States?|the bald eagle|a kangaroo|a panda;What colors are on the U.S. flag?|red, white and blue|green and pink|black and gold;Which is a national holiday?|Independence Day|Moon Day|Pizza Day
+Past and present~Which is from long ago?|a horse and cart|a robot|a rocket;Which is used now?|a tablet|an oil lamp|a quill pen;Yesterday is in the...|past|future|present`,
+`Needs and wants~Which is a need?|food|a video game|a toy;Which is a want?|a toy|water|shelter;Is a coat a need on a cold day?|Yes|No
+Goods and services~Which is a service?|a haircut|an apple|a bike;Which is a good?|a book|a music lesson|a bus ride;Who provides a service?|a plumber|a rock|a tree
+Citizens~What do citizens do?|follow laws and help others|break rules|ignore others;What is voting?|choosing leaders|buying lunch|a sport;Who leads a city?|the mayor|the pilot|the chef
+Geography~How many continents are there?|seven|five|ten;Which is the largest ocean?|Pacific|Atlantic|Arctic;Which is a continent?|Africa|Brazil|Texas`,
+`Government~Which branch makes laws?|Congress|a judge|a mayor;Who is the leader of the U.S.?|the President|a king|a mayor;Rules for a country are called...|laws|songs|maps
+Map skills~Lines measuring north and south are...|latitude|longitude|borders;Which direction is on the right of a map?|east|north|west;What does a compass show?|directions|time|weather
+Cultures~Which is a way cultures differ?|food and music|the number of days|the Moon;People celebrate holidays with...|traditions|only school|only rules;A language is how people...|speak and write|run|sleep
+History~Who were the first people in North America?|Native Americans|Pilgrims|Vikings;In what year did Columbus sail?|1492|1776|1999;Which is a timeline?|events in order|a recipe|a map`,
+`Regions~Which is a U.S. region?|Midwest|Antarctica|Europe;Which ocean is on the U.S. west coast?|Pacific|Atlantic|Indian;Which is a U.S. landform?|Rocky Mountains|Sahara|Alps
+Economics~Money paid to the government is...|taxes|change|savings;Things you sell are called...|goods|taxes|rules;A job helps people earn...|income|homework|maps
+Government~How many branches of government are there?|three|two|five;Which branch decides what laws mean?|judicial|executive|legislative;Who is the head of a state?|the governor|the pilot|the mayor
+History~Who wrote the Declaration of Independence?|Thomas Jefferson|Abraham Lincoln|Paul Revere;The Declaration was adopted in...|1776|1492|1865;Who was the first U.S. president?|George Washington|John Adams|Abe Lincoln`];
+const SUB={math:['Math','🔢'],ela:['English','📚'],sci:['Science','🔬'],ss:['Social studies','🌎']},GR=[-1,0,1,2,3];
+const GN=g=>g<0?'Pre-K':g?'Grade '+g:'Kindergarten';
+const TINT=['#7a2fd0','#c81e6e','#087f5b','#c2460a','#0c7fa6','#8a6100'];
+function skills(g,s){
+  const gi=g+1,out=[];
+  const fromFacts=blk=>blk.split('\n').forEach(l=>{const[n,f]=l.split('~');out.push({n,f:f.split(';').map(x=>x.split('|'))})});
+  if(s==='math')MATH[gi].forEach(m=>typeof m==='string'?fromFacts(m):out.push({n:m[0],gen:m[1],arg:m[2]}));
+  else fromFacts({ela:ELA,sci:SCI,ss:SS}[s][gi]);
+  return out}
+const key=(g,s,n)=>g+'|'+s+'|'+n;
+const clock=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0');
+const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+let db={name:'',skills:{}},sub='math',gr=0,run=null,tick=null,fb=null,uid=null,profile=null,assigned=[],members=[],unsub=[],needRole=null,err='',view='home',tg=0,wait=!!FIREBASE_CONFIG.apiKey;
+try{db=Object.assign(db,JSON.parse(localStorage.getItem('ll3')||'{}'))}catch(e){}
+const keep=()=>{try{localStorage.setItem('ll3',JSON.stringify(db))}catch(e){}};
+const app=document.getElementById('app');
+function el(t,p={},...k){const e=Object.assign(document.createElement(t),p);e.append(...k.filter(Boolean));return e}
+const btn=(t,f,c='')=>el('button',{type:'button',textContent:t,onclick:f,className:c});
+const total=()=>Object.values(U().skills).reduce((a,r)=>a+r.stars,0);
+function build(sk){
+  if(sk.gen)return Array.from({length:10},()=>G[sk.gen](sk.arg));
+  return S([...sk.f,...sk.f]).map(([q,a,...w])=>mk(q,a,w,'The right answer is '+a+'.',/^[A-Za-z0-9]{1,9}$/.test(a)&&!/Which|opposite|rhyme/.test(q),{st:['Read the question again: '+q,'The correct answer is '+a+'.']}))}
+function begin(sk,g,s){run={sk,g,s,qs:build(sk),i:0,right:0,pts:0,streak:0,t0:Date.now(),miss:[],done:false};draw();scrollTo(0,0)}
+function topBar(){const u=U();return el('div',{className:'bar'},el('h1',{textContent:'🪜 Learning Ladder'}),el('div',{className:'row'},u?el('span',{textContent:u.name+' · ★ '+total()}):null,u?btn(uid?'Sign out':'Switch',signOut):null))}
+const U=()=>uid?profile:(db.name?db:null);
+const picks=()=>uid?assigned:[];
+const oops=e=>{console.error(e);err='Could not save to the cloud. Check your connection and your Firestore rules.';if(!run)draw()};
+function save(){
+  if(!uid){keep();return}
+  if(!profile)return;
+  fb.db.collection('users').doc(uid).set(profile).catch(oops);
+  if(profile.role==='student'&&profile.classCode)fb.db.doc(`classes/${profile.classCode}/members/${uid}`).set({name:profile.name,skills:profile.skills}).catch(oops)}
+const lib=src=>new Promise((ok,no)=>document.head.append(Object.assign(document.createElement('script'),{src,onload:ok,onerror:no})));
+async function initFb(){
+  if(!FIREBASE_CONFIG.apiKey)return;
+  try{
+    for(const p of['app','auth','firestore'])await lib(`https://www.gstatic.com/firebasejs/10.14.1/firebase-${p}-compat.js`);
+    firebase.initializeApp(FIREBASE_CONFIG);fb={auth:firebase.auth(),db:firebase.firestore()};
+    fb.auth.onAuthStateChanged(u=>onUser(u).catch(oops))}
+  catch(e){wait=false;err='Google sign-in could not load here. You can play as a guest.';draw()}}
+async function onUser(u){
+  unsub.forEach(f=>f());unsub=[];assigned=[];members=[];profile=null;needRole=null;run=null;wait=false;
+  if(!u){uid=null;draw();return}
+  uid=u.uid;const snap=await fb.db.collection('users').doc(uid).get();
+  if(snap.exists){profile=Object.assign({skills:{}},snap.data());view='home';watchClass()}
+  else needRole=(u.displayName||'Learner').split(' ')[0].slice(0,20);
+  draw()}
+function watchClass(){
+  unsub.forEach(f=>f());unsub=[];assigned=[];members=[];
+  const code=profile.classCode;if(!code)return;const ref=fb.db.collection('classes').doc(code);
+  unsub.push(ref.onSnapshot(d=>{assigned=d.exists?d.data().assigned||[]:[];if(!run)draw()},oops));
+  if(profile.role==='teacher')unsub.push(ref.collection('members').onSnapshot(q=>{members=q.docs.map(d=>d.data());if(!run&&view==='teacher')draw()},oops))}
+function setPicks(list){assigned=list;fb.db.collection('classes').doc(profile.classCode).update({assigned:list}).catch(oops);draw()}
+async function createClass(){
+  const abc='ABCDEFGHJKMNPQRSTUVWXYZ23456789',code=Array.from(crypto.getRandomValues(new Uint8Array(8)),n=>abc[n%abc.length]).join('');
+  try{await fb.db.collection('classes').doc(code).set({teacher:uid,assigned:[]});profile.classCode=code;save();watchClass();draw()}catch(e){oops(e)}}
+async function joinClass(code){
+  code=code.trim().toUpperCase();if(!/^[A-Z0-9]{8}$/.test(code)){err='A class code has 8 letters and numbers.';draw();return}
+  try{const d=await fb.db.collection('classes').doc(code).get();
+    if(!d.exists){err='No class has that code. Check it with your teacher.';draw();return}
+    profile.classCode=code;err='';save();watchClass();draw()}catch(e){oops(e)}}
+function signOut(){run=null;err='';view='home';if(uid)fb.auth.signOut();else{db.name='';keep();draw()}}
+function google(){
+  if(!fb){err=FIREBASE_CONFIG.apiKey?'Google sign-in only works when the site is hosted (https), not when the file is opened from your computer. Play as a guest for now.':'Add your Firebase keys to FIREBASE_CONFIG at the top of this file and host the site to turn on Google sign-in. For now, play as a guest.';draw();return}
+  const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+  fb.auth.signInWithPopup(p).catch(e=>{err='Google sign-in did not finish ('+(e.code||e.message)+').';draw()})}
+function drawSignIn(){
+  app.append(topBar());
+  if(wait)return app.append(el('p',{textContent:'Loading…'}));
+  if(err)app.append(el('p',{textContent:err,role:'alert'}));
+  if(needRole){
+    const go=role=>{profile={name:needRole,role,skills:{},classCode:null};needRole=null;view='home';save();draw()};
+    return app.append(el('div',{className:'panel'},el('h2',{textContent:`Hi ${needRole}! Who are you?`}),el('div',{className:'row'},btn('I am a student',()=>go('student'),'go'),btn('I am a teacher',()=>go('teacher')))))}
+  const inp=el('input',{id:'nm',maxLength:20,autocomplete:'off',required:true});
+  const f=el('form',{className:'list'},el('h3',{textContent:'Or play as a guest'}),el('label',{htmlFor:'nm',textContent:'First name or nickname'}),inp,el('button',{className:'go',textContent:'Let’s climb!',type:'submit'}),el('p',{className:'mute',textContent:'Guest stars are saved on this device only.'}));
+  f.onsubmit=e=>{e.preventDefault();const n=inp.value.trim().slice(0,20);if(n){db.name=n;keep();draw()}};
+  app.append(el('div',{className:'panel'},el('h2',{textContent:'Sign in'}),el('p',{textContent:'Pre-K to grade 3 · math, English, science and social studies.'}),btn('Sign in with Google',google,'go'),f))}
+const navTabs=()=>el('div',{className:'row'},btn('Learn',()=>{view='home';draw()},view==='home'?'on':''),btn('Teacher',()=>{view='teacher';draw()},view==='teacher'?'on':''));
+function openSkill(g,s,n){const sk=skills(g,s).find(x=>x.n===n);if(sk)begin(sk,g,s)}
+const row2=(a,label,fn,t)=>{const b=btn('','','skill');b.style.setProperty('--t',t);b.onclick=fn;b.append(el('b',{textContent:a}),el('span',{textContent:label}));return b};
+function extras(){
+  const u=U(),o=[];
+  if(err)o.push(el('p',{textContent:err,role:'alert'}));
+  if(!uid)o.push(el('div',{className:'panel'},el('p',{textContent:'Guest mode: 3 free skills in each list, with stars saved on this device only. Sign in with Google to unlock every skill, save online and join a class.'}),el('div',{className:'row'},btn('Sign in with Google',google,'go'))));
+  if(u.role==='teacher')o.push(navTabs());
+  if(picks().length)o.push(el('h2',{textContent:'From your teacher'}),el('div',{className:'list'},...picks().map(a=>row2(a.name,`${GN(a.g)} ${SUB[a.s][0]}`,()=>openSkill(a.g,a.s,a.name),'#c81e6e'))));
+  if(uid&&u.role==='student'){
+    if(u.classCode)o.push(el('p',{className:'mute',textContent:`In class ${u.classCode}. Your teacher can see your name and scores.`}));
+    else{const inp=el('input',{id:'cc',maxLength:8,autocomplete:'off'}),f=el('form',{className:'panel'},el('label',{htmlFor:'cc',textContent:'Have a class code? Joining shares your name and scores with your teacher.'}),el('div',{className:'row'},inp,el('button',{className:'go',textContent:'Join class'})));f.onsubmit=e=>{e.preventDefault();joinClass(inp.value)};o.push(f)}}
+  return o}
+function drawTeacher(){
+  const u=U();app.style.setProperty('--c','var(--ela)');
+  app.append(topBar(),navTabs(),el('h2',{textContent:'My class'}));
+  if(!u.classCode)return app.append(el('p',{textContent:'Create a class to get a code your students can join with.'}),btn('Create my class',createClass,'go'));
+  app.append(el('p',{textContent:`Class code: ${u.classCode}. Give it to your students.`}),el('h3',{textContent:'Recommended for students'}),
+    assigned.length?el('div',{className:'list'},...assigned.map((a,i)=>row2(a.name,`${GN(a.g)} ${SUB[a.s][0]} · Remove`,()=>setPicks(assigned.filter((_,j)=>j!==i)),'#c81e6e'))):el('p',{className:'mute',textContent:'Nothing yet. Pick skills below.'}),
+    el('h3',{textContent:'Add a recommendation'}),el('div',{className:'row'},...GR.map(g=>btn(GN(g),()=>{tg=g;draw()},tg===g?'on':''))),
+    el('div',{className:'row'},...Object.entries(SUB).map(([k,v])=>btn(v[1]+' '+v[0],()=>{sub=k;draw()},sub===k?'on':''))),
+    el('div',{className:'list'},...skills(tg,sub).map(sk=>{const has=assigned.some(a=>a.g===tg&&a.s===sub&&a.name===sk.n),b=row2(sk.n,has?'Recommended':'Recommend',()=>setPicks([...assigned,{g:tg,s:sub,name:sk.n}]),'#0c7fa6');b.disabled=has;return b})),
+    el('h3',{textContent:'Student progress'}));
+  if(!members.length)app.append(el('p',{className:'mute',textContent:'No students have joined yet.'}));
+  for(const m of members){const rs=Object.entries(m.skills||{});app.append(el('div',{className:'panel'},el('strong',{textContent:m.name}),...(rs.length?rs.map(([k,r])=>{const[g,s,n]=k.split('|');return el('p',{textContent:`${n} (${GN(+g)} ${SUB[s][0]}): ${r.best}/100 ${stars(r.stars)}`})}):[el('p',{className:'mute',textContent:'No rounds finished yet.'})])))}}
+function drawHome(){
+  app.style.setProperty('--c',`var(--${sub})`);
+  app.append(topBar(),...extras(),el('div',{className:'row'},...Object.entries(SUB).map(([k,v])=>{const b=btn(v[1]+' '+v[0],()=>{sub=k;draw()},sub===k?'on':'');b.style.setProperty('--c',`var(--${k})`);return b})),
+  el('div',{className:'row'},...GR.map(g=>btn(GN(g),()=>{gr=g;draw()},gr===g?'on':''))));
+  const list=skills(gr,sub);
+  app.append(el('h2',{textContent:`${GN(gr)} ${SUB[sub][0]} · ${list.length} skills`}),el('div',{className:'list'},...list.map((sk,i)=>{
+    const r=U().skills[key(gr,sub,sk.n)],b=btn('','','skill');b.style.setProperty('--t',TINT[i%TINT.length]);
+    const lock=!uid&&i>=3;b.onclick=()=>lock?(err='Guests get 3 free skills in each list. Sign in with Google to unlock all of them.',draw(),scrollTo(0,0)):begin(sk,gr,sub);b.append(el('b',{textContent:(lock?'🔒 ':'')+sk.n}),el('span',{textContent:lock?'Sign in to unlock':r?stars(r.stars)+' '+r.best:'Practice'}));return b})))}
+function finish(){
+  run.done=true;run.secs=Math.round((Date.now()-run.t0)/1000);
+  const pct=Math.round(100*run.right/run.qs.length),st=pct===100?3:pct>=80?2:pct>=50?1:0,k=key(run.g,run.s,run.sk.n),old=U().skills[k]||{best:0,stars:0};
+  U().skills[k]={best:Math.max(old.best,pct),stars:Math.max(old.stars,st)};save();run.pct=pct;run.st=st;
+  if(st>=2)for(let i=0;i<50;i++){const c=el('i',{className:'confetti'});c.style.cssText=`left:${R(0,98)}vw;background:${P(TINT)};animation-delay:${R(0,600)}ms`;c.onanimationend=()=>c.remove();document.body.append(c)}}
+const blocks=(n,lab)=>{const t=Math.floor(n/10),o=n%10;return el('div',{className:'blk'},el('div',{className:'bk'},...Array.from({length:t},()=>el('i',{className:'rod'})),o?el('b',{className:'ones'},...Array.from({length:o},()=>el('i',{className:'one'}))):null),el('span',{className:'mute',textContent:`${lab}: ${t} tens and ${o} ones`}))};
+const explain=q=>{const c=el('div',{className:'fb bad'},el('strong',{textContent:'Here is one way to solve it'}),...(q.st||[q.why]).map(x=>el('p',{textContent:x})));
+  if(q.vis){const[a,b,op]=q.vis;c.append(el('div',{className:'row'},blocks(a,String(a)),op==='+'?blocks(b,String(b)):null))}
+  return el('div',{className:'list'},el('h3',{textContent:'Explanation'}),c)};
+function drawRun(){
+  const{qs,i}=run;app.append(topBar(),el('div',{},btn('← Back',()=>{run=null;draw()})));
+  const wrap=el('div',{className:'wrap'}),p=el('div',{className:'panel'});app.append(wrap);
+  if(run.done){
+    p.append(el('h2',{textContent:run.st===3?'Perfect round! 🎉':run.st?'Great job! 🌟':'Keep climbing! 💪'}),el('p',{className:'q',textContent:`Score ${run.pct} out of 100\n${stars(run.st)}`}),el('p',{textContent:`${run.right} of ${qs.length} right · ${run.pts} points · time ${clock(run.secs)}`}));
+    if(run.miss.length)p.append(el('h3',{textContent:'Let’s look at the ones to learn from'}),...run.miss.map(m=>el('div',{className:'list'},el('strong',{textContent:m.q.q.replace(/\n/g,' ')}),el('span',{textContent:`You answered ${m.said}. The correct answer is ${m.q.a}.`}),explain(m.q))));
+    p.append(el('div',{className:'row'},btn('Practice again',()=>begin(run.sk,run.g,run.s),'go'),btn('All skills',()=>{run=null;draw()})));wrap.append(p);return}
+  const q=qs[i],tm=el('b'),pt=el('b',{textContent:run.pts}),an=el('b',{textContent:i});
+  const box=(l,v)=>el('div',{className:'sb'},el('small',{textContent:l}),v);
+  const show=()=>tm.textContent=clock(Math.floor((Date.now()-run.t0)/1000));show();tick=setInterval(show,1000);
+  wrap.append(p,el('aside',{className:'side'},box('Questions answered',an),box('Time elapsed',tm),box('Score (points)',pt)));
+  p.append(el('h2',{textContent:run.sk.n}),el('p',{className:'mute',textContent:`Question ${i+1} of ${qs.length}`}),el('div',{className:'dots'},...qs.map((_,n)=>el('i',{className:n<i?'d':''}))),el('p',{className:'q',textContent:q.q}));
+  const out=el('div',{className:'list'});out.setAttribute('aria-live','polite');
+  const grade=(said,ok)=>{
+    if(ok){run.right++;run.streak++;run.pts+=10+Math.min(run.streak-1,5)*2}else{run.streak=0;run.miss.push({q,said})}
+    pt.textContent=run.pts;an.textContent=i+1;
+    const nx=btn(ok?(i+1<qs.length?'Next question':'See my score'):'Got it',()=>{if(++run.i>=qs.length)finish();draw()},'go');
+    if(ok)out.append(el('div',{className:'fb ok'},el('strong',{textContent:'✅ Correct!'}),el('span',{textContent:q.why})),nx);
+    else out.append(el('h2',{className:'sorry',textContent:'Sorry, incorrect…'}),el('p',{},'The correct answer is: ',el('span',{className:'box',textContent:q.a})),el('p',{},'You answered: ',el('span',{className:'box bad',textContent:said})),explain(q),nx);
+    nx.focus()};
+  if(q.c){
+    const bs=q.c.map(o=>{const b=btn(o,()=>{bs.forEach(x=>x.disabled=true);bs.find(x=>x.textContent===q.a).classList.add('right');if(o!==q.a)b.classList.add('wrong');grade(o,o===q.a)});return b});
+    p.append(el('div',{className:'opts'+(q.t==='yn'?' yn':'')},...bs),out)}
+  else{
+    const inp=el('input',{autocomplete:'off',inputMode:/^-?\d+$/.test(q.a)?'numeric':'text'});inp.setAttribute('aria-label','Type your answer');
+    const f=el('form',{className:'row'},inp,el('button',{className:'go',textContent:'Check'}));
+    const nrm=x=>x.trim().toLowerCase().replace(/[.\s]+$/,'');
+    f.onsubmit=e=>{e.preventDefault();const v=inp.value;if(!v.trim()||inp.disabled)return;inp.disabled=true;f.lastChild.disabled=true;grade(v.trim(),nrm(v)===nrm(q.a))};
+    p.append(el('p',{className:'mute',textContent:'Type your answer.'}),f,out);inp.focus({preventScroll:true})}}
+function draw(){clearInterval(tick);app.replaceChildren();if(!U())return drawSignIn();if(run)app.style.setProperty('--c',`var(--${run.s})`);run?drawRun():(view==='teacher'&&U().role==='teacher'?drawTeacher():drawHome())}
+draw();initFb();
+</script></body></html>
